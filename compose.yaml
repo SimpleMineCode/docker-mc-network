@@ -1,0 +1,38 @@
+x-paper: &paper
+  image: itzg/minecraft-server
+  restart: unless-stopped
+  networks: [mc]
+  stdin_open: true
+  tty: true
+
+x-paper-env: &paper-env
+  EULA: "TRUE"
+  TYPE: PAPER
+  VERSION: ${PAPER_VERSION}
+  ONLINE_MODE: "FALSE"
+
+services:
+  velocity:
+    image: itzg/mc-proxy
+    environment:
+      TYPE: VELOCITY
+      VELOCITY_VERSION: ${VELOCITY_VERSION}
+      MEMORY: 512m
+    ports:
+      - "25565:25577"
+    volumes:
+      - ./servers/velocity:/server
+    networks: [mc]
+    restart: unless-stopped
+
+  lobby:
+    <<: *paper
+    environment:
+      <<: *paper-env
+      MEMORY: 6G
+    volumes:
+      - ./servers/lobby:/data
+
+networks:
+  mc:
+    external: false
