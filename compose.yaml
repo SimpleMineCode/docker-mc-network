@@ -10,6 +10,7 @@ x-paper-env: &paper-env
   TYPE: PAPER
   VERSION: ${PAPER_VERSION}
   ONLINE_MODE: "FALSE"
+  JVM_XX_OPTS: "-XX:+UseZGC -XX:+AlwaysPreTouch"
 
 services:
   velocity:
@@ -29,7 +30,7 @@ services:
     <<: *paper
     environment:
       <<: *paper-env
-      MEMORY: 6G
+      MEMORY: 4G
     volumes:
       - ./servers/lobby:/data
 
